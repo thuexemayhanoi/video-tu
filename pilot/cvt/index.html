@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CVT đổi tỷ số thế nào?</title>
+<style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:#101d25;color:#ffefcf;font:16px system-ui,sans-serif;display:grid;place-items:center;overflow:hidden}.stage{width:min(90vw,1450px);display:grid;gap:2vh;text-align:center}.kicker{margin:0;color:#abced6;font-weight:760;font-size:clamp(18px,2vw,34px);letter-spacing:.12em}h1{font-size:clamp(32px,5vw,78px);line-height:1.04;margin:0}svg{display:block;width:100%;max-height:48vh;overflow:hidden;background:#142934;border:1px solid #5c7a83;border-radius:18px}.labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;color:#cfeced;font-size:clamp(20px,3.2vw,52px)}.labels div{border-top:3px solid #78c1bb;padding:12px 8px}.labels div+div{border-color:#efb56a}.copy{font-size:clamp(20px,3vw,48px);margin:0;color:#ffe2a6;max-width:60ch;justify-self:center}.note{font-size:clamp(15px,1.8vw,28px);color:#bdd0d2;margin:0}@media(orientation:portrait){.stage{width:91vw;gap:2.6vh}h1{font-size:clamp(42px,8vw,85px)}svg{max-height:33vh}.labels{font-size:clamp(23px,5vw,51px)}.copy{font-size:clamp(25px,5vw,55px)}.kicker,.note{font-size:clamp(16px,3.4vw,30px)}}</style></head>
+<body><main class="stage">
+<p class="kicker" data-read>VIDEO TÚ · GIẢI MÃ MÁY MÓC</p>
+<h1 data-read>CVT đổi tỷ số thế nào?</h1>
+<svg id="cam" viewBox="0 0 880 420" role="img" aria-label="Sơ đồ hai puly và dây đai, nhìn từ cạnh">
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#37515c" stroke-width="1"/></pattern></defs>
+<rect width="880" height="420" fill="url(#grid)"/>
+<circle cx="195" cy="210" r="150" fill="#16343d" stroke="#638e97" stroke-width="3"/>
+<circle cx="685" cy="210" r="150" fill="#353734" stroke="#987847" stroke-width="3"/>
+<circle id="p1" cx="195" cy="210" fill="#407c78" stroke="#8edbd5" stroke-width="4"/>
+<circle id="p2" cx="685" cy="210" fill="#815e37" stroke="#efb56a" stroke-width="4"/>
+<path id="belt" fill="none" stroke="#ffe1a4" stroke-width="12" stroke-linejoin="round"/>
+<path id="line1" stroke="#ebfbef" stroke-width="4"/><path id="line2" stroke="#ebfbef" stroke-width="4"/>
+<circle cx="195" cy="210" r="14" fill="#e3efe7"/><circle cx="685" cy="210" r="14" fill="#f5e0ae"/>
+</svg>
+<div class="labels"><div data-read>Puly chủ động</div><div data-read>Puly bị động</div></div>
+<p class="copy" data-read id="copy">Dây đai truyền mô-men giữa hai puly.</p>
+<p class="note" data-read>Minh họa nguyên lý · Không theo tỉ lệ cấu tạo</p>
+</main><script type="module">
+import {DURATION,stageAt,tangentPath} from './model.mjs';
+const $=id=>document.getElementById(id);const captions=['Hai puly nối với nhau bằng dây đai.','Dây đai đổi bán kính tiếp xúc trên cả hai puly.','Tỷ số truyền thay đổi liên tục.'];let captured=new URLSearchParams(location.search).get('capture')==='1';
+window.DUR=DURATION;
+window.EXPLAINER_META={id:'video-tu-cvt',duration:DURATION,lang:'vi',events:[]};
+window.seekTo=(time)=>{const s=stageAt(time);$('p1').setAttribute('r',s.driver);$('p2').setAttribute('r',s.driven);$('belt').setAttribute('d',tangentPath(195,210,685,s.driver,s.driven));
+const a=s.t*.7,b=s.t*.7*s.ratio;for(const [id,x,r,z] of [['line1',195,s.driver,a],['line2',685,s.driven,b]]) $(id).setAttribute('d','M '+x+' 210 L '+(x+Math.cos(z)*r*.82)+' '+(210+Math.sin(z)*r*.82));
+const zoom=Math.sin(Math.PI*Math.max(0,Math.min(1,(s.t-6)/11)));$('cam').setAttribute('viewBox',(zoom*18)+' '+(zoom*12)+' '+(880-zoom*36)+' '+(420-zoom*24));$('copy').textContent=captions[s.chapter];};
+window.__EXPLAINER_READCHECK__=(t)=>{window.seekTo(t);return {width:innerWidth,height:innerHeight,texts:[...document.querySelectorAll('[data-read]')].map(e=>{const b=e.getBoundingClientRect();return {text:e.textContent,x0:b.left,x1:b.right,y0:b.top,y1:b.bottom,alpha:1,role:'label'};})};};
+window.seekTo(0);window.READY=true;if(!captured){let start=performance.now();const loop=now=>{window.seekTo(((now-start)/1000)%DURATION);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+</script></body></html>

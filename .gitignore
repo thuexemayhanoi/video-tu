@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+__pycache__/
+inputs/
+out/
+*.mp4
+*.wav
+*.mp3
